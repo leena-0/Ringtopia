@@ -310,10 +310,10 @@ Ringtopia/
   </tr>
 </table>
 
+---
+
 <div align="center">
-<br />
 <sub>업무 툴에 접속만 하는 곳이 아니라, 내 아바타와 내 마을이 있는 곳 🌱</sub>
 <br /><br />
 <img src="apps/web/public/ringtopia-logo-brown.png" alt="Ringtopia" width="120" />
 </div>
-
