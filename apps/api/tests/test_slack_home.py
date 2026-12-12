@@ -107,7 +107,10 @@ def test_opening_home_links_existing_user_and_adds_web_links(engine, monkeypatch
     assert client.published[0]["user_id"] == "U_NAYOUNG"
     view = client.published[0]["view"]
     [actions] = blocks_of(view, "actions")
-    assert [b["url"] for b in actions["elements"]] == ["https://ringlog.example/"]
+    # 로그인 화면을 거치지 않고, 로그인이 살아 있으면 곧장 마을로 (/auth/slack/open)
+    assert [b["url"] for b in actions["elements"]] == [
+        "https://ringlog.example/auth/slack/open?next=%2F"
+    ]
     assert [b["text"]["text"] for b in actions["elements"]] == ["Ringtopia로 가기"]
     assert "우체통" not in [b["text"]["text"] for b in blocks_of(view, "header")]
 
@@ -135,7 +138,8 @@ def test_home_shows_village_picture_and_goal_links(session: Session, monkeypatch
     assert village_image.read_token(query["token"][0]) == me.id
     assert len(query["v"][0]) == 12
     goal_buttons = [b["accessory"]["url"] for b in blocks_of(view, "section") if "accessory" in b]
-    assert f"https://ringlog.example/goals/{world['guide'].id}" in goal_buttons
+    gid = world["guide"].id
+    assert f"https://ringlog.example/auth/slack/open?next=%2Fgoals%2F{gid}" in goal_buttons
 
     # 마을이 바뀌면(작업일이 늘면) 그림 주소도 바뀌어 Slack이 새 그림을 받는다
     write(session, me, WEEK_END, done("가이드 보완", world["guide"]))

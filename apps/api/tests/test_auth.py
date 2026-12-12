@@ -149,6 +149,28 @@ class TestSlackLogin:
         assert me["signed_up"] is False and me["role"] == "member"
         assert users(session)[0].email_verified_at is not None
 
+    def test_slack_button_opens_village_when_signed_in(self, client: TestClient) -> None:
+        """Slack 앱 홈 버튼: 로그인이 살아 있으면 로그인 화면 없이 곧장 그 화면으로."""
+        slack_login(client)
+        res = client.get("/auth/slack/open", params={"team": TEAM, "next": "/goals/3"})
+        assert res.status_code == 302 and res.headers["location"] == f"{WEB}/goals/3"
+
+    def test_slack_button_signs_in_then_returns(self, client: TestClient, slack: FakeSlack) -> None:
+        """로그인이 없으면 로그인 화면 대신 그 워크스페이스 Slack 로그인으로, 끝나면 그 화면으로."""
+        start = client.get("/auth/slack/open", params={"team": "T0HEROES", "next": "/goals/3"})
+        assert start.headers["location"].startswith("https://slack.test/authorize")
+        assert slack.teams[-1] == "T0HEROES"
+        state = parse_qs(urlparse(start.headers["location"]).query)["state"][0]
+        done = client.get("/auth/slack/callback", params={"code": "ok", "state": state})
+        assert done.headers["location"] == f"{WEB}/goals/3"
+        assert client.get("/api/me").status_code == 200
+
+    @pytest.mark.parametrize("bad", ["//evil.com", "https://evil.com", "/\\evil.com", "/a?b=1"])
+    def test_slack_button_stays_on_site(self, client: TestClient, bad: str) -> None:
+        slack_login(client)
+        res = client.get("/auth/slack/open", params={"next": bad})
+        assert res.headers["location"] == f"{WEB}/"
+
     def test_links_journal_author(self, client: TestClient, session: Session) -> None:
         """Slack 봇이 먼저 만든 사용자에 그대로 로그인한다. 지난 일지가 이어진다."""
         author = User(name="나영(표시 이름)", slack_user_id="U_NA")

@@ -3,7 +3,7 @@
 import logging
 import time
 from collections.abc import Callable
-from urllib.parse import urljoin
+from urllib.parse import urlencode, urljoin
 
 import httpx
 from slack_sdk import WebClient
@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.config import settings
 from app.core.db import SessionLocal
 from app.models import (
+    Company,
     Goal,
     GoalMember,
     Quarter,
@@ -76,6 +77,16 @@ def goal_progress(goal: dict) -> str:
     return f"*{GOAL_ICON} {_mrkdwn(goal['title'])}*\n작업일 {work_days}일 · {status}"
 
 
+def open_url(base: str, team: str | None, path: str = "/") -> str:
+    """앱 홈 버튼 주소. 웹 화면을 바로 열지 않고 /auth/slack/open을 거친다.
+
+    로그인이 살아 있으면 곧장 그 화면, 아니면 로그인 화면 대신 이 워크스페이스의 Slack 로그인으로
+    바로 가서 끝나면 그 화면으로 돌아온다. (운영에서는 웹과 API가 같은 주소, deploy/Caddyfile)
+    """
+    query = {"next": path} | ({"team": team} if team else {})
+    return urljoin(base, "auth/slack/open") + "?" + urlencode(query)
+
+
 def home_view(session: Session, user_id: int, name: str) -> dict:
     """Slack Home 탭의 내용. 숫자는 현재 DB의 사용자 데이터만 집계한다."""
     today = local_now().date()
@@ -103,6 +114,8 @@ def home_view(session: Session, user_id: int, name: str) -> dict:
     )
     web_url = settings.ringlog_web_url.strip()
     base = web_url.rstrip("/") + "/" if web_url else ""
+    company = session.get(Company, user.company_id) if user and user.company_id else None
+    team = company.slack_team_id if company else None
     village_name = (user.village_name if user else None) or f"{name}의 마을"
 
     blocks: list[dict] = [
@@ -131,7 +144,7 @@ def home_view(session: Session, user_id: int, name: str) -> dict:
                     {
                         "type": "button",
                         "text": _text("Ringtopia로 가기"),
-                        "url": base,
+                        "url": open_url(base, team),
                         "style": "primary",
                     }
                 ],
@@ -150,7 +163,7 @@ def home_view(session: Session, user_id: int, name: str) -> dict:
                 block["accessory"] = {
                     "type": "button",
                     "text": _text("자세히"),
-                    "url": urljoin(base, f"goals/{goal['id']}"),
+                    "url": open_url(base, team, f"/goals/{goal['id']}"),
                 }
             blocks.append(block)
         if len(goals) > MAX_GOALS:
