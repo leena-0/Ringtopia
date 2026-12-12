@@ -310,6 +310,7 @@ Ringtopia/
 
 <div align="center">
 <br />
-<sub>업무 툴에 접속만 하는 곳이 아니라, 내 아바타와 내 마을이 있는 곳 🌱</sub>
+<sub>업무 툴에 접속만 하는 곳이 아니라, 내 아바타와 내 마을이 있는 곳 🌱</sub> <br />
+<sub>Ringtopia</sub>
 </div>
 
