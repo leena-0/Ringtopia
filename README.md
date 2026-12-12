@@ -135,7 +135,7 @@ Slack 일지 채널에 평소처럼 쓰면 링링이가 업무일지에서 **실
       <br /><sub>웹 · 내 마을</sub>
     </td>
     <td align="center" width="50%">
-      <img src="https://github.com/user-attachments/assets/092fc594-5612-43a3-8e24-d202ddd94b22" alt="Slack 앱 홈: 링링이의 마을 그림, Ringtopia로 가기 버튼, 목표별 진행 상황" width="100%" />
+      <img src="https://github.com/user-attachments/assets/526cac46-cc75-41ec-8b44-f886c3ebfe9d" alt="Slack 앱 홈: 링링이의 마을 그림, Ringtopia로 가기 버튼, 목표별 진행 상황" width="100%" />
       <br /><sub>Slack 앱 홈 · 내 마을 그림과 목표별 진행 상황</sub>
     </td>
   </tr>
