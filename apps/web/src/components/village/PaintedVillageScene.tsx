@@ -206,9 +206,10 @@ export function VillageScene({ village, me, villageName, onSelectGoal, onSelectR
     {onOpenGuestbook && <GuestbookBoard x={420} y={gardenY - 20} onOpen={onOpenGuestbook} unreadCount={visiting ? 0 : guestbookUnreadCount} />}
     {me && <g role={onEditAvatar ? "button" : undefined} tabIndex={onEditAvatar ? 0 : undefined} aria-label="아바타 수정" onClick={onEditAvatar} onKeyDown={(e) => { if (onEditAvatar && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); onEditAvatar(); } }} style={{ cursor: onEditAvatar ? "pointer" : undefined }}>
       {/* 그림 상자(200×200)는 대부분 투명이라, 상자 전체가 눌리면 아바타 뒤의 건물·부지를 누를 수 없다.
-          그림은 클릭을 받지 않고, 사람 몸 크기의 투명한 판만 클릭을 받는다 */}
+          그림은 클릭을 받지 않고, 모자 끝부터 발끝까지 사람 크기의 투명한 판만 클릭을 받는다.
+          안내 투어도 이 판을 비추므로 판이 아바타 그림과 가운데가 맞아야 한다 */}
       <g pointerEvents="none"><PaintedCharacter person={me.personId} kind={me.characterId} outfitId={me.outfitId} x={600} y={avatarY} size={CHARACTER_SIZE} active /></g>
-      <rect className="painted-me-hit" x={600 - CHARACTER_SIZE * .19} y={avatarY - CHARACTER_SIZE * .78} width={CHARACTER_SIZE * .38} height={CHARACTER_SIZE * .76} rx={CHARACTER_SIZE * .12} fill="transparent" pointerEvents={onEditAvatar ? "all" : "none"} />
+      <rect className="painted-me-hit" x={600 - CHARACTER_SIZE * .25} y={avatarY - CHARACTER_SIZE * .96} width={CHARACTER_SIZE * .5} height={CHARACTER_SIZE * .94} rx={CHARACTER_SIZE * .12} fill="transparent" pointerEvents={onEditAvatar ? "all" : "none"} />
     </g>}
     {tooltip && <g transform={`translate(${tooltip.x} ${tooltip.y})`} pointerEvents="none" aria-hidden="true"><g className="map-tooltip">
       <rect x={-Math.max(66, tooltip.name.length * 14 + 22) / 2} y={-36} width={Math.max(66, tooltip.name.length * 14 + 22)} height={28} rx={10} fill="#fffaf0" stroke="#c3ac87" />
