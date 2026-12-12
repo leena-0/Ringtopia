@@ -206,13 +206,15 @@ flowchart LR
     end
 
     subgraph AI["🌱 링링이"]
-        LLM["Ollama<br/>gemma3:4b · bge-m3"]
+        LLM["Claude Code haiku<br/>claude -p"]
+        EMB["Ollama bge-m3<br/>임베딩"]
     end
 
     CH -->|일지 이벤트| BOT --> API
     WEB <-->|REST| API
     API <--> DB
-    API <-->|연결 · 해결 노트 · 리포트 문장| LLM
+    API <-->|목표 연결 · 해결 노트 · 리포트 문장| LLM
+    API <-->|해결 경험 검색| EMB
     SC --> DB
     SC -->|평가 근거 PDF| HOME
     API -->|마을 그림| HOME
@@ -221,7 +223,7 @@ flowchart LR
     classDef ai fill:#eef3e6,stroke:#6f8f5e,color:#4e6644
     classDef store fill:#edcf9f,stroke:#9a6a40,color:#4a3651
     class CH,HOME slack
-    class LLM ai
+    class LLM,EMB ai
     class DB store
 ```
 
@@ -230,9 +232,11 @@ flowchart LR
 | 프론트엔드 | Next.js 16, React 19, TypeScript, Tailwind CSS v4, TanStack Query |
 | 백엔드 | FastAPI, SQLAlchemy 2, Alembic, SQLite |
 | Slack | Slack Bolt (이벤트 수집, OAuth 로그인·설치, 앱 홈, DM) |
-| AI | Ollama `gemma3:4b` (목표 연결, 해결 노트 대화, 리포트 문장), `bge-m3` (해결 경험 검색), Langfuse (추적·비교) |
+| AI | Claude Code `haiku` (`claude -p`, 목표 연결 · 해결 노트 · 리포트 문장), Ollama `bge-m3` (해결 경험 검색), Langfuse (추적·비교) · 로컬에서는 `LLM_PROVIDER=ollama`로 `gemma3:4b` 사용 가능 |
 | 리포트 | WeasyPrint (평가 근거 PDF) |
 | 배포 | Docker Compose, Caddy, GitHub Actions (main 푸시 시 자동 배포) |
+
+---
 
 ---
 
