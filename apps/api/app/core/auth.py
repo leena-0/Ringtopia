@@ -91,6 +91,18 @@ def read_oauth_state(value: str | None, state: str, now: float | None = None) ->
         return None
 
 
+def session_user(db: Session, value: str | None) -> User | None:
+    """세션 쿠키의 주인. 쿠키가 없거나 끊긴 세션이면 None."""
+    session = read_session(value)
+    if session is None:
+        return None
+    user = db.get(User, session[0])
+    # 비밀번호를 바꾸기 전에 발급한 세션은 끊는다. 비활성화된 계정도 끊는다.
+    if user is None or session[1] != (user.session_version or 0) or not user.is_active:
+        return None
+    return user
+
+
 def current_account(
     db: Annotated[Session, Depends(get_db)],
     ringlog_session: Annotated[str | None, Cookie(alias=settings.session_cookie)] = None,
@@ -98,12 +110,8 @@ def current_account(
 ) -> User:
     """로그인한 사용자. 가입 정보를 아직 안 넣었어도 통과한다."""
     user: User | None = None
-    session = read_session(ringlog_session)
-    if session is not None:
-        user = db.get(User, session[0])
-        # 비밀번호를 바꾸기 전에 발급한 세션은 끊는다.
-        if user is not None and session[1] != (user.session_version or 0):
-            user = None
+    if read_session(ringlog_session) is not None:
+        user = session_user(db, ringlog_session)
     elif settings.allow_user_id_header and x_user_id is not None:
         user = db.get(User, x_user_id)
     # 비활성화된 계정은 남아 있는 세션도 끊는다.

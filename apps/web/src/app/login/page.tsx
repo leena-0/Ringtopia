@@ -13,6 +13,7 @@ import { LandBackdrop } from "@/components/village/LandBackdrop";
 import { FLOOR_HEIGHT, GROUND_HEIGHT, PaintedCrane } from "@/components/village/PaintedBuilding";
 import { landOf } from "@/lib/customize";
 import { api, API_MODE } from "@/lib/api";
+import { useMe } from "@/lib/hooks/queries";
 
 /** 백엔드 Slack 로그인·봇 설치 콜백이 /login?error=<code>로 보낸다 (app/routers/auth.py, workspaces.py) */
 const SLACK_ERRORS: Record<string, string> = {
@@ -154,6 +155,13 @@ function LiveLogin() {
   const installed = params.get("installed") === "1";
   const team = params.get("team");
   const loginTeam = team && TEAM_ID.test(team) ? team : null;
+  const router = useRouter();
+  const me = useMe();
+  // 이미 로그인돼 있으면 로그인 화면을 건너뛰고 내 마을로. 설치 안내나 오류를 보여 줄 때는 머문다
+  const stay = installed || Boolean(slackError);
+  useEffect(() => {
+    if (!stay && me.data) router.replace("/");
+  }, [stay, me.data, router]);
 
   return (
     <>
