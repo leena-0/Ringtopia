@@ -238,8 +238,6 @@ flowchart LR
 
 ---
 
----
-
 ## 🚀 로컬에서 실행하기
 
 ### 프론트만 (백엔드 없이 mock 모드)
@@ -299,9 +297,9 @@ Ringtopia/
 
 ## 👩‍💻 팀
 
-기획부터 프론트엔드, 백엔드, AI까지 모든 과정을 함께 만들었어요.
+<p align="center">기획부터 프론트엔드, 백엔드, AI까지 모든 과정을 함께 만들었어요.</p>
 
-<table>
+<table align="center">
   <tr>
     <td align="center" width="160">
       <a href="https://github.com/leena-0"><img src="https://github.com/leena-0.png" width="88" /><br /><b>이나영</b></a>
@@ -314,7 +312,8 @@ Ringtopia/
 
 <div align="center">
 <br />
-<sub>업무 툴에 접속만 하는 곳이 아니라, 내 아바타와 내 마을이 있는 곳 🌱</sub> <br />
-<sub>Ringtopia</sub>
+<sub>업무 툴에 접속만 하는 곳이 아니라, 내 아바타와 내 마을이 있는 곳 🌱</sub>
+<br /><br />
+<img src="apps/web/public/ringtopia-logo-brown.png" alt="Ringtopia" width="120" />
 </div>
 
