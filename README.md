@@ -128,11 +128,18 @@ Slack 일지 채널에 평소처럼 쓰면 링링이가 업무일지에서 **실
 
 ## 🏝️ 마을 둘러보기
 
-<div align="center">
-
-<img src="https://github.com/user-attachments/assets/c8e1a8b3-9673-4b85-b474-f6378c543ac6" alt="Ringtopia 예시 마을: 완공된 건물, 공사 중인 건물과 크레인, 우체통, 방명록, 정원, 나이테가 있는 섬" width="640" />
-
-</div>
+<table align="center">
+  <tr>
+    <td align="center" width="50%">
+      <img src="https://github.com/user-attachments/assets/c8e1a8b3-9673-4b85-b474-f6378c543ac6" alt="Ringtopia 예시 마을: 완공된 건물, 공사 중인 건물과 크레인, 우체통, 방명록, 정원, 나이테가 있는 섬" width="100%" />
+      <br /><sub>웹 · 내 마을</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="여기에_슬랙_사진_주소" alt="Slack 앱 홈: 링링이의 마을 그림, Ringtopia로 가기 버튼, 목표별 진행 상황" width="100%" />
+      <br /><sub>Slack 앱 홈 · 내 마을 그림과 목표별 진행 상황</sub>
+    </td>
+  </tr>
+</table>
 
 <table align="center">
   <tr><th>화면</th><th>하는 일</th></tr>
