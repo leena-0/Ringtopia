@@ -4,7 +4,7 @@
 
 ### 매일 쓴 업무일지가 내 마을의 목표 건물이 되고, 지나간 분기는 나이테로 남아요 🌱
 
-**[서비스 바로가기](https://ringtopia.duckdns.org)** · **[시연 영상](#)** · **[소개 자료](#)**
+**[서비스 바로가기](https://ringtopia.duckdns.org)** · **[시연 영상](https://drive.google.com/file/d/1k5IJHWB_cgVqICAHQiu2gT3tIF1Foo5S/view?usp=drive_link)** · **[소개 자료](https://drive.google.com/file/d/124AMdg0s6mCFMq3q2xTjcX_AmbjVjDz4/view?usp=drive_link)**
 
 
 </div>
