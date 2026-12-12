@@ -45,14 +45,13 @@
 
 ---
 
+## ✨ 링링이가 하는 일 (AI 에이전트)
+
 <div align="center">
 <img src="apps/web/public/art/agent/agent-ringring.webp" alt="링링이" width="130" />
 
 **링링이** · 그루터기 단면에 새싹이 난 Ringtopia의 AI 도우미예요
 </div>
-
-
-## ✨ 링링이가 하는 일 (AI 에이전트)
 
 링링이는 일을 대신 해 주거나 평가 글을 대신 써 주지 않아요.
 Slack에 매일 쓰는 업무일지를 모으고 목표와 연결해서, **내가 한 일을 스스로 돌아보고 설명할 수 있도록 도와요.**
