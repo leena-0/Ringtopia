@@ -344,6 +344,8 @@ select:not(.cozy-field):not([multiple]) {
 @layer base {
   :focus:not(:focus-visible) { outline: none; }
   :focus-visible { outline: 2px solid var(--color-mint-deep); outline-offset: 4px; }
+  /* Tailwind v4는 버튼 커서를 화살표로 둔다. 누를 수 있는 버튼·탭은 손가락 모양으로 (base 층이라 cursor-default가 이긴다) */
+  button:not(:disabled), [role="tab"], summary { cursor: pointer; }
 }
 
 /* Village noticeboard and paper guestbook. */
@@ -547,7 +549,7 @@ select:not(.cozy-field):not([multiple]) {
 .login-cloud { position: absolute; aspect-ratio: 2.4; border-radius: 999px; background: rgb(255 255 255 / .85); filter: blur(.5px); }
 .login-cloud::before { content: ""; position: absolute; left: 22%; bottom: 40%; width: 45%; aspect-ratio: 1; border-radius: 999px; background: inherit; }
 /* 로그인 화면의 시연용 사용자 버튼은 #86 때 크기 그대로 (공통 .candy가 그 뒤 작아짐) */
-.login-stage .candy { min-height: 48px; padding: 0 22px; font-size: 17px; font-weight: inherit; white-space: normal; cursor: default; }
+.login-stage .candy { min-height: 48px; padding: 0 22px; font-size: 17px; font-weight: inherit; white-space: normal; }
 
 /* 알약 모양 세그먼트 탭 */
 .ring-tabs {
